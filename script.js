@@ -1,7 +1,7 @@
 const imageContainer = document.getElementById("image-container");
 const loader = document.getElementById("loader");
 
-let read = false;
+let ready = false;
 let imagesLoaded = 0;
 let totalImages = 0;
 let photosArray = [];
@@ -45,13 +45,13 @@ function displayPhotos() {
     });
     // Create <img> for photo
     const img = document.createElement("img");
+    img.addEventListener("load", imageLoaded);
+    img.addEventListener("error", imageLoaded);
     setAttributes(img, {
       src : photo.urls.regular,
       alt: photo.alt_description,
       title: photo.alt_description,
     });
-    // Eveent Listener, check when each is finished loading 
-    img.addEventListener("load", imageLoaded);
     // Put <img> inside <a>, then put both isnide imageConatiner Element 
     item.appendChild(img);
     imageContainer.appendChild(item);
